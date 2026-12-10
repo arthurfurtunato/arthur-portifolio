@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import type { RouteLocationRaw } from 'vue-router'
 import { useWindowScroll } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { useLocaleStore } from '@/stores/locale'
@@ -21,12 +23,32 @@ const localeStore = useLocaleStore()
 const { locale, currentLocale } = storeToRefs(localeStore)
 const { toggleLocale } = localeStore
 
-// navLinks como computed: atualiza automaticamente quando o idioma muda
-const navLinks = computed(() => [
-  { label: locale.value.nav.about, href: '#sobre' },
-  { label: locale.value.nav.projects, href: '#projetos' },
-  { label: locale.value.nav.experience, href: '#experiencia' },
+// navLinks como computed: atualiza automaticamente quando o idioma muda.
+//
+// Com a rota /roadmap, um href="#sobre" puro deixaria de funcionar:
+// em /roadmap ele procuraria #sobre NA PÁGINA DO ROADMAP. Por isso as
+// âncoras apontam para a home ({ path: '/', hash }) via RouterLink —
+// o scrollBehavior do router faz o scroll suave até a seção.
+interface NavLink {
+  key: string
+  label: string
+  to: RouteLocationRaw
+}
+
+const navLinks = computed<NavLink[]>(() => [
+  { key: 'about', label: locale.value.nav.about, to: { path: '/', hash: '#sobre' } },
+  { key: 'projects', label: locale.value.nav.projects, to: { path: '/', hash: '#projetos' } },
+  { key: 'experience', label: locale.value.nav.experience, to: { path: '/', hash: '#experiencia' } },
+  { key: 'roadmap', label: locale.value.nav.roadmap, to: { name: 'roadmap' } },
 ])
+
+// Destaque só para o Roadmap: as âncoras da home são todas a
+// mesma rota ('/'), então o "ativo" automático do RouterLink
+// acenderia as três ao mesmo tempo.
+const route = useRoute()
+function isActive(link: NavLink) {
+  return link.key === 'roadmap' && route.name === 'roadmap'
+}
 </script>
 
 <template>
@@ -38,20 +60,24 @@ const navLinks = computed(() => [
   >
     <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
       <!-- Logo / nome -->
-      <a href="#inicio" class="font-mono text-neon-green text-sm hover:opacity-80 transition-opacity">
+      <RouterLink
+        :to="{ path: '/', hash: '#inicio' }"
+        class="font-mono text-neon-green text-sm hover:opacity-80 transition-opacity"
+      >
         arthurfurtunato<span class="animate-blink">_</span>
-      </a>
+      </RouterLink>
 
       <!-- Nav desktop -->
       <nav class="hidden md:flex items-center gap-8">
-        <a
+        <RouterLink
           v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          class="font-mono text-sm text-dark-muted hover:text-neon-green transition-colors duration-200"
+          :key="link.key"
+          :to="link.to"
+          class="font-mono text-sm hover:text-neon-green transition-colors duration-200"
+          :class="isActive(link) ? 'text-neon-green' : 'text-dark-muted'"
         >
           {{ link.label }}
-        </a>
+        </RouterLink>
 
         <!-- Toggle de idioma PT | EN -->
         <button
@@ -101,15 +127,16 @@ const navLinks = computed(() => [
       class="md:hidden border-t border-dark-border bg-dark-bg/95 backdrop-blur-md"
     >
       <nav class="flex flex-col px-6 py-4 gap-4">
-        <a
+        <RouterLink
           v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          class="font-mono text-sm text-dark-muted hover:text-neon-green transition-colors py-2"
+          :key="link.key"
+          :to="link.to"
+          class="font-mono text-sm hover:text-neon-green transition-colors py-2"
+          :class="isActive(link) ? 'text-neon-green' : 'text-dark-muted'"
           @click="closeMenu"
         >
           {{ link.label }}
-        </a>
+        </RouterLink>
 
         <!-- Toggle de idioma no menu mobile -->
         <button
