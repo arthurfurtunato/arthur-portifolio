@@ -17,12 +17,12 @@ const pt = {
   hero: {
     roles: [
       'Backend Developer',
-      'Aprendendo Vue 3',
+      'Estudando AI Engineering',
       'Amante de Código Limpo',
       'Entusiasta de IA',
     ],
     description:
-      'Desenvolvedor backend apaixonado por código limpo, sistemas escaláveis, inteligência artificial e agora explorando o mundo do frontend.',
+      'Desenvolvedor backend apaixonado por código limpo, sistemas escaláveis, e inteligência artificial.',
     cta: {
       projects: 'ver projetos',
       github: 'github',
@@ -35,9 +35,9 @@ const pt = {
     bio: {
       greeting: 'Olá! Sou Arthur, desenvolvedor backend com',
       greetingAfter: 'de experiência construindo sistemas robustos e escaláveis.',
-      p2: 'Trabalho principalmente com NestJS e NodeJS, e tenho experiência com Python usando Django e FastAPI, mas tenho explorado o ecossistema frontend — atualmente aprendendo Vue 3 na prática, construindo este portfólio.',
+      p2: 'Trabalho principalmente com NestJS e NodeJS, e tenho experiência com Python usando Django e FastAPI.',
       p3: 'Acredito que bons sistemas nascem de código limpo, testes bem escritos e uma dose saudável de curiosidade.',
-      p4: 'Atualmente estou animado com a IA, e sempre tentando entender como integrar essas novas tecnologias de forma ética e eficaz nos projetos que construo.',
+      p4: 'Agora estou começando um roadmap de AI Engineer, estudando e construindo em público: LLMs, RAG, evals, agentes e o que é preciso para levar isso para produção de forma ética e confiável.',
     },
     stats: {
       experience: 'anos de experiência',
@@ -47,7 +47,7 @@ const pt = {
       { category: 'Backend', items: ['Python', 'FastAPI', 'Node.js', 'NestJS', 'REST APIs'] },
       { category: 'Banco de Dados', items: ['PostgreSQL', 'Redis', 'MongoDB', 'Firestore'] },
       { category: 'DevOps & Cloud', items: ['Docker', 'AWS', 'CI/CD', 'Linux'] },
-      { category: 'Aprendendo', items: ['Vue 3', 'Tailwind CSS'] },
+      { category: 'Estudando IA', items: ['LLMs', 'RAG', 'Evals', 'Agentes & MCP'] },
     ],
   },
 

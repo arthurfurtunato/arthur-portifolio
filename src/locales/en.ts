@@ -19,12 +19,12 @@ const en: Locale = {
   hero: {
     roles: [
       'Backend Developer',
-      'Learning Vue 3',
+      'Studying AI Engineering',
       'Clean Code Lover',
       'AI Enthusiast',
     ],
     description:
-      'Backend developer passionate about clean code, scalable systems, artificial intelligence, and now exploring the world of frontend.',
+      'Backend developer passionate about clean code, scalable systems, and artificial intelligence.',
     cta: {
       projects: 'view projects',
       github: 'github',
@@ -37,9 +37,9 @@ const en: Locale = {
     bio: {
       greeting: "Hi! I'm Arthur, a backend developer with",
       greetingAfter: 'years of experience building robust and scalable systems.',
-      p2: 'I mainly work with NestJS and Node.js, and have experience with Python using Django and FastAPI, but have been exploring the frontend ecosystem — currently learning Vue 3 in practice by building this portfolio.',
+      p2: 'I mainly work with NestJS and Node.js, and have experience with Python using Django and FastAPI.',
       p3: 'I believe great systems are born from clean code, well-written tests, and a healthy dose of curiosity.',
-      p4: "I'm currently excited about AI, and always trying to understand how to integrate these new technologies ethically and effectively into the projects I build.",
+      p4: "I'm now starting an AI Engineer roadmap, studying and building in public: LLMs, RAG, evals, agents, and what it takes to bring them to production ethically and reliably.",
     },
     stats: {
       experience: 'years of experience',
@@ -49,7 +49,7 @@ const en: Locale = {
       { category: 'Backend', items: ['Python', 'FastAPI', 'Node.js', 'NestJS', 'REST APIs'] },
       { category: 'Database', items: ['PostgreSQL', 'Redis', 'MongoDB', 'Firestore'] },
       { category: 'DevOps & Cloud', items: ['Docker', 'AWS', 'CI/CD', 'Linux'] },
-      { category: 'Learning', items: ['Vue 3', 'Tailwind CSS'] },
+      { category: 'Studying AI', items: ['LLMs', 'RAG', 'Evals', 'Agents & MCP'] },
     ],
   },
 
