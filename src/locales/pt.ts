@@ -1,5 +1,5 @@
 // ============================================================
-// Traduções em Português (PT-BR) — locale padrão
+// Traduções em Português (PT-BR)
 //
 // Conceito: objeto JS simples com toda a UI text do site.
 // O tipo `Locale` é inferido daqui e serve de contrato
@@ -11,6 +11,7 @@ const pt = {
     about: 'Sobre',
     projects: 'Projetos',
     experience: 'Experiência',
+    roadmap: 'Roadmap',
   },
 
   hero: {
@@ -66,6 +67,68 @@ const pt = {
     label: '> experiência',
     title: 'Trajetória profissional',
     subtitle: 'Empresas e projetos onde coloquei a mão na massa.',
+  },
+
+  nowLearning: {
+    title: 'Aprendendo agora',
+    phase: 'Fase {n}',
+    week: 'semana {week} de ~{total}',
+    startsOn: 'começa em {date}',
+    overall: 'do roadmap concluído',
+    cta: 'ver o roadmap completo',
+  },
+
+  roadmap: {
+    title: 'Roadmap de AI Engineer',
+    subtitle:
+      'Um ano de engenharia aplicada com LLMs, em público: ~4h por semana e um único projeto que ganha uma camada nova a cada fase.',
+    stats: {
+      overall: 'progresso geral',
+      week: 'semana {week} de ~{total}',
+      startsIn: 'começa em {days} dias',
+      startsOn: 'início em {date}',
+      hours: '~{hours}h planejadas',
+    },
+    project: {
+      label: 'projeto contínuo',
+      description:
+        'Assistente de estudos e provas: gera questões a partir de material de estudo, corrige respostas discursivas com rubrica e explica os erros ao aluno.',
+      repoPending: 'o repositório fica público no dia 1',
+      repo: 'repositório',
+    },
+    howItWorks:
+      'O progresso é atualizado por commit: cada item marcado tem data no histórico do Git. Fases concluídas ganham o link do código daquela etapa e o post explicando o que aprendi.',
+    phases: {
+      title: 'Fases',
+      subtitle: 'Estudar, construir no projeto e publicar o que aprendi.',
+    },
+    phaseCard: {
+      phase: 'Fase',
+      estimate: '~{hours}h · ~{weeks} semanas',
+      deliverable: 'entrega',
+      current: 'atual',
+      showItems: 'ver itens',
+      hideItems: 'esconder itens',
+      status: {
+        upcoming: 'em breve',
+        active: 'em andamento',
+        done: 'concluída',
+      },
+      kinds: {
+        study: 'estudar',
+        build: 'construir',
+        share: 'publicar',
+      },
+      itemStatus: {
+        todo: 'a fazer',
+        doing: 'em andamento',
+        done: 'concluído',
+      },
+      links: {
+        code: 'código',
+        post: 'post',
+      },
+    },
   },
 
   footer: {
