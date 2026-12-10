@@ -20,6 +20,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/roadmap',
+      name: 'roadmap',
+      component: () => import('@/views/RoadmapView.vue'),
+    },
+    {
       // Rota catch-all: qualquer URL não encontrada cai aqui
       path: '/:pathMatch(.*)*',
       name: 'not-found',
