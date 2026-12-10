@@ -19,9 +19,11 @@ src/
 │   ├── layout/   — AppHeader, AppFooter (estruturais)
 │   └── sections/ — Seções completas da página (podem usar stores)
 ├── composables/  — Lógica reutilizável (padrão useXxx)
+├── data/         — Conteúdo editado à mão (ex: roadmap.ts)
 ├── layouts/      — DefaultLayout.vue (casca da página)
 ├── stores/       — Pinia stores (um arquivo por domínio)
 ├── types/        — Interfaces TypeScript (sempre criar aqui primeiro!)
+├── utils/        — Funções puras sem Vue (ex: fillTemplate, formatDate)
 └── views/        — Componentes de rota (montam seções)
 ```
 
@@ -93,6 +95,7 @@ npm run test:unit    # Vitest
 - **Fase 3** ✅ Projetos + Pinia: Store com projetos/experiências reais, ProjectCard, filtro por tech, ExperienceSection (linha do tempo)
 - **Fase 4** ✅ Animações: useScrollReveal composable, stagger no Hero, TransitionGroup nos cards
 - **Fase 5** ⏳ Deploy: Git, Vercel, DNS, domínio customizado
+- **Fase 6** ✅ Roadmap de AI Engineer: rota /roadmap, bloco "Aprendendo agora" na home, idioma detectado pelo navegador e salvo
 
 ---
 
@@ -103,8 +106,25 @@ npm run test:unit    # Vitest
 | `src/types/index.ts` | Interfaces TypeScript — **editar aqui antes de criar componentes** |
 | `src/assets/main.css` | Paleta de cores e animações (Tailwind v4 `@theme`) |
 | `src/stores/projects.ts` | Source of truth dos projetos (Pinia) |
+| `src/data/roadmap.ts` | Conteúdo e progresso do roadmap — **é aqui que se marca o progresso** |
+| `src/stores/roadmap.ts` | Deriva progresso, status, fase e semana atuais a partir do roadmap.ts |
+| `src/stores/locale.ts` | Idioma ativo: escolha salva → idioma do navegador |
 | `src/router/index.ts` | Rotas e scrollBehavior |
 | `vercel.json` | SPA rewrites — obrigatório para routing funcionar em produção |
+
+---
+
+## Roadmap de AI Engineer — como atualizar
+
+Todo o conteúdo mora em `src/data/roadmap.ts`. Para registrar progresso:
+
+1. Mude o `status` do item: `'todo'` → `'doing'` → `'done'`
+2. Ao fechar uma fase, preencha `links.code` (release/tag do rubric) e `links.post`
+3. Quando o repositório existir, preencha `project.repoUrl`
+4. Commit (ex: `feat: complete rag ingestion pipeline`) + push → a Vercel publica
+
+Nunca edite status de fase, percentuais ou "fase atual": a store calcula tudo.
+`npm run test:unit` valida o arquivo (ids únicos, PT e EN preenchidos, links https).
 
 ---
 
@@ -141,6 +161,13 @@ docs: update CLAUDE.md with phase 2 progress
 | `src/components/sections/ExperienceSection.vue` | Seção | Linha do tempo profissional |
 | `src/composables/useScrollReveal.ts` | Composable | IntersectionObserver — revela elemento ao entrar na viewport |
 | `src/stores/projects.ts` | Store | Source of truth de projetos e experiências + filtro |
+| `src/components/ui/ProgressBar.vue` | Primitivo | Barra de progresso neon com role="progressbar" |
+| `src/components/ui/RoadmapPhaseCard.vue` | Primitivo | Card de fase: status, progresso, itens recolhíveis, links de entrega |
+| `src/components/sections/NowLearningSection.vue` | Seção | "Aprendendo agora" na home: fase atual + progresso |
+| `src/components/sections/RoadmapOverviewSection.vue` | Seção | Topo do /roadmap: progresso geral, semana, projeto |
+| `src/components/sections/RoadmapPhasesSection.vue` | Seção | Linha do tempo com as fases |
+| `src/views/RoadmapView.vue` | View | Página /roadmap |
+| `src/stores/roadmap.ts` | Store | Progresso, status e semana derivados do roadmap.ts |
 
 ---
 
@@ -152,3 +179,6 @@ docs: update CLAUDE.md with phase 2 progress
 - `onUnmounted()` é o lugar certo para limpar timers e observers — equivale ao `@PreDestroy` do Spring.
 - `<TransitionGroup>` anima listas quando itens entram/saem. Precisa de `:key` único em cada item.
 - Template refs (`ref="el"`) são preenchidos pelo Vue após o mount. O aviso "never read" do TS é um falso positivo conhecido.
+- `<RouterLink :to="{ path: '/', hash: '#sobre' }">` em vez de `<a href="#sobre">`: com mais de uma rota, o `#sobre` puro procuraria a âncora na página atual. O RouterLink também troca de rota sem recarregar o site.
+- Regras de negócio como funções puras exportadas da store (ex: `calcPhaseProgress`) são testadas sem montar Pinia nem componentes — igual a testar um service sem subir o controller.
+- `:key` estável (`phase.id`) faz o Vue reaproveitar o componente ao trocar o idioma, preservando o estado local (ex: card aberto).
